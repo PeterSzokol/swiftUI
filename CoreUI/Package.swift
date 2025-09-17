@@ -6,16 +6,22 @@ import PackageDescription
 let package = Package(
     name: "CoreUI",
     platforms: [
-            .iOS(.v16),
+            .iOS(.v17),
+            .macOS(.v15)
             ],
     products: [
         .library(
             name: "CoreUI",
             targets: ["CoreUI"]),
     ],
+    dependencies: [
+        .package(path: "../Core"),
+    ],
     targets: [
         .target(
-            name: "CoreUI"),
+            name: "CoreUI",
+            dependencies: ["Core"]
+        ),
         .testTarget(
             name: "CoreUITests",
             dependencies: ["CoreUI"]

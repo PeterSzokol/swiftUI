@@ -4,7 +4,7 @@
 import Core
 import Foundation
 
-public class DummyNetworking: Networking {
+public final class DummyNetworking: Networking {
     let jsonData = """
     {
       "tabBarItems": [
@@ -25,7 +25,7 @@ public class DummyNetworking: Networking {
             "text": "Go to Detail 1"
           },
           {
-            "text": "Go to Detail 2"
+            "text": "Location setting"
           }
         ]
       },

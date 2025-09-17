@@ -9,11 +9,14 @@ import Core
 import Infrastructure
 import CoreUI
 import SwiftUI
+import SomeStorageFeature
 
 @main
 struct SwiftUIAppApp: App {
     @State private var appState: ScreenState = .loading
     @State private var appData: AppData? = nil
+    @StateObject private var infrastructure: Infrastructure = .init(networking: DummyNetworking(), analytics: PrintAnalytics(), store: UserDefaultsStore())
+    @StateObject private var specialValueService: SpecialValueService = .init(UserDefaultsStore())
     
     var body: some Scene {
         WindowGroup {
@@ -30,9 +33,15 @@ struct SwiftUIAppApp: App {
                                 title: item.title,
                                 systemImage: item.iconName,
                                 view: viewForTab(index, appData: appData)
+                                    .environmentObject(infrastructure)
                             )
                         }
                     )
+                    .environmentObject(infrastructure)
+                    .environmentObject(specialValueService)
+                    .task {
+                        await specialValueService.loadSpecialValue()
+                    }
                 }
             }
         }
@@ -41,15 +50,15 @@ struct SwiftUIAppApp: App {
     @ViewBuilder
     func viewForTab(_ tabIndex: Int, appData: AppData) -> some View {
         switch tabIndex {
-        case 0: AppText("first")
-        case 1: AppNavigationBar(rootView: ContentView(
+        case 0: SomeStorageSettingView()
+        case 1: AppNavigationBar(rootView: ExampleContentView(
             model: appData.content, details: appData.details))
         default: AppText("unknown")
         }
     }
     
     func loadAppData() async {
-        let result = await DummyNetworking().request(URL(string: "http://asd.com")!)
+        let result = await infrastructure.networking.request(URL(string: "http://asd.com")!)
         switch result {
         case .success(let data):
             do {
@@ -59,7 +68,7 @@ struct SwiftUIAppApp: App {
                 appState = .error
             }
         case .failure(_):
-            appState = .loading
+            appState = .error
         }
     }
 }

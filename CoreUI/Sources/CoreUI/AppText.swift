@@ -30,21 +30,18 @@ public struct AppText: View {
                 .font(.title)
                 .foregroundColor(.black)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, padding)
         case .body:
             Text(title)
                 .font(.body)
                 .foregroundColor(.black)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, padding)
         case .callout:
             Text(title)
                 .font(.callout)
                 .foregroundColor(.red)
-                .frame(maxWidth: .infinity, alignment: .leading)
                 .multilineTextAlignment(.leading)
-                .padding(.horizontal, padding)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }

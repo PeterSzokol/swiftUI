@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Core
 
 public struct TabItem {
     let title: String
@@ -20,6 +21,7 @@ public struct TabItem {
 }
 
 public struct AppTabBar: View {
+    @EnvironmentObject var infrastructure: Infrastructure
     public let tabs: [TabItem]
     @State private var selectedTab: Int = 0
 
@@ -38,6 +40,9 @@ public struct AppTabBar: View {
                 )
             }
         }
+        .onChange(of: selectedTab) {
+            infrastructure.analytics.logEvent(name: "TabTap", parameters: ["screen":tabs[selectedTab].title])
+        }
         .accentColor(.black)
     }
 }
@@ -47,5 +52,9 @@ public struct AppTabBar: View {
         TabItem(title: "first", systemImage: "house", view: AppText("hey")),
         TabItem(title: "second", systemImage: "magnifyingglass", view: AppNavigationBar(rootView: RootView())),
         
-    ])
+    ]).environmentObject(
+        Infrastructure(
+            networking: MockNetworking(),
+            analytics: MockAnalytics(),
+            store: MockStore()))
 }

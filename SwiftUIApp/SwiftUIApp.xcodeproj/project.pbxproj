@@ -10,6 +10,9 @@
 		980C2C642E699C0B006E203B /* CoreUI in Frameworks */ = {isa = PBXBuildFile; productRef = 980C2C632E699C0B006E203B /* CoreUI */; };
 		985270E32E6884C80028D5C3 /* Infrastructure in Frameworks */ = {isa = PBXBuildFile; productRef = 985270E22E6884C80028D5C3 /* Infrastructure */; };
 		985270E62E6994940028D5C3 /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = 985270E52E6994940028D5C3 /* Core */; };
+		98CBE6122E786BD4003938D5 /* LocationFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 98CBE6112E786BD4003938D5 /* LocationFeature */; };
+		98CBE6152E786BEF003938D5 /* LocationFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 98CBE6142E786BEF003938D5 /* LocationFeature */; };
+		98CBE62A2E79886D003938D5 /* SomeStorageFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 98CBE6292E79886D003938D5 /* SomeStorageFeature */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -51,11 +54,6 @@
 			path = SwiftUIAppUITests;
 			sourceTree = "<group>";
 		};
-		985270D92E685BA30028D5C3 /* Features */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Features;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -63,7 +61,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				98CBE6122E786BD4003938D5 /* LocationFeature in Frameworks */,
 				985270E32E6884C80028D5C3 /* Infrastructure in Frameworks */,
+				98CBE62A2E79886D003938D5 /* SomeStorageFeature in Frameworks */,
 				985270E62E6994940028D5C3 /* Core in Frameworks */,
 				980C2C642E699C0B006E203B /* CoreUI in Frameworks */,
 			);
@@ -73,6 +73,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				98CBE6152E786BEF003938D5 /* LocationFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -89,7 +90,6 @@
 		985270A12E6859180028D5C3 = {
 			isa = PBXGroup;
 			children = (
-				985270D92E685BA30028D5C3 /* Features */,
 				985270AC2E6859180028D5C3 /* SwiftUIApp */,
 				985270BA2E68591A0028D5C3 /* SwiftUIAppTests */,
 				985270C42E68591A0028D5C3 /* SwiftUIAppUITests */,
@@ -124,13 +124,14 @@
 			);
 			fileSystemSynchronizedGroups = (
 				985270AC2E6859180028D5C3 /* SwiftUIApp */,
-				985270D92E685BA30028D5C3 /* Features */,
 			);
 			name = SwiftUIApp;
 			packageProductDependencies = (
 				985270E22E6884C80028D5C3 /* Infrastructure */,
 				985270E52E6994940028D5C3 /* Core */,
 				980C2C632E699C0B006E203B /* CoreUI */,
+				98CBE6112E786BD4003938D5 /* LocationFeature */,
+				98CBE6292E79886D003938D5 /* SomeStorageFeature */,
 			);
 			productName = SwiftUIApp;
 			productReference = 985270AA2E6859180028D5C3 /* SwiftUIApp.app */;
@@ -154,6 +155,7 @@
 			);
 			name = SwiftUIAppTests;
 			packageProductDependencies = (
+				98CBE6142E786BEF003938D5 /* LocationFeature */,
 			);
 			productName = SwiftUIAppTests;
 			productReference = 985270B72E68591A0028D5C3 /* SwiftUIAppTests.xctest */;
@@ -218,6 +220,8 @@
 				985270E12E6884C80028D5C3 /* XCLocalSwiftPackageReference "../Infrastructure" */,
 				985270E42E6994940028D5C3 /* XCLocalSwiftPackageReference "../Core" */,
 				980C2C622E699C0B006E203B /* XCLocalSwiftPackageReference "../CoreUI" */,
+				98CBE6102E786BD4003938D5 /* XCLocalSwiftPackageReference "../LocationFeature" */,
+				98CBE6282E79886D003938D5 /* XCLocalSwiftPackageReference "../SomeStorageFeature" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 985270AB2E6859180028D5C3 /* Products */;
@@ -588,6 +592,14 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../Core;
 		};
+		98CBE6102E786BD4003938D5 /* XCLocalSwiftPackageReference "../LocationFeature" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../LocationFeature;
+		};
+		98CBE6282E79886D003938D5 /* XCLocalSwiftPackageReference "../SomeStorageFeature" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../SomeStorageFeature;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -602,6 +614,19 @@
 		985270E52E6994940028D5C3 /* Core */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Core;
+		};
+		98CBE6112E786BD4003938D5 /* LocationFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LocationFeature;
+		};
+		98CBE6142E786BEF003938D5 /* LocationFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 98CBE6102E786BD4003938D5 /* XCLocalSwiftPackageReference "../LocationFeature" */;
+			productName = LocationFeature;
+		};
+		98CBE6292E79886D003938D5 /* SomeStorageFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SomeStorageFeature;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

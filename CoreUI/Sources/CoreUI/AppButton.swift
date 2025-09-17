@@ -6,18 +6,31 @@
 //
 
 import SwiftUI
+import Core
 
 public struct AppButton: View {
+    @EnvironmentObject var infrastructure: Infrastructure
     let title: String
-    let action: () -> Void
+    let action: (() -> Void)?
+    let modalViewAction: (modalName: String, modalView: (Binding<Bool>) -> any View)?
     
-    public init(_ title: String, action: @escaping () -> Void) {
+    @State private var showModal = false
+    internal var didAppear: ((Self) -> Void)? // 1.
+    
+    public init(_ title: String, action: (() -> Void)? = nil, modalViewAction: (modalName: String, modalView: (Binding<Bool>) -> any View)? = nil) {
         self.title = title
         self.action = action
+        self.modalViewAction = modalViewAction
     }
     
     public var body: some View {
-        Button(action: action) {
+        Button(action: {
+            infrastructure.analytics.logEvent(name: "ButtonTap", parameters: ["cta":title])
+            action?()
+            if modalViewAction != nil {
+                showModal = true
+            }
+        }) {
             Text(title)
                 .font(.headline)
                 .foregroundColor(.black)
@@ -28,12 +41,37 @@ public struct AppButton: View {
                     RoundedRectangle(cornerRadius: 5)
                         .stroke(.black, lineWidth: 2)
                 )
-        }.padding(5)
+        }
+        .accessibilityLabel(title)
+        .padding(5)
+        .sheet(isPresented: $showModal) {
+            if let modalView = modalViewAction?.modalView {
+                AnyView(modalView($showModal))
+            }
+        }
+        .onChange(of: showModal) {
+            if showModal == false, let modalName = modalViewAction?.modalName {
+                infrastructure.analytics.logEvent(name: "DismissedModal", parameters: ["screen":modalName])
+            }
+        }.onAppear() {
+            self.didAppear?(self)
+        }
     }
 }
 
 #Preview {
-    AppButton("test title") {
-        
-    }
+    VStack {
+        AppButton("normal") {
+            print("hey")
+        }
+        AppButton("modal", modalViewAction: ("modalName", { showModal in
+            AppButton("hey") {
+                showModal.wrappedValue = false
+            }
+        }))
+    }.environmentObject(
+        Infrastructure(
+            networking: MockNetworking(),
+            analytics: MockAnalytics(),
+            store: MockStore()))
 }

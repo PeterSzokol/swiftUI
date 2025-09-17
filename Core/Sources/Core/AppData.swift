@@ -10,7 +10,7 @@ public struct TabBarItem: Codable {
     public let iconName: String
 }
 
-public struct Content: Codable {
+public struct ExampleContent: Codable {
     public let navigationTitle: String
     public let text: String
     public let buttons: [ButtonText]
@@ -30,7 +30,7 @@ public struct ButtonText: Codable {
     }
 }
 
-public struct Detail: Codable {
+public struct ExampleDetail: Codable {
     public let title: String
     
     public init(_ title: String) {
@@ -40,6 +40,6 @@ public struct Detail: Codable {
 
 public struct AppData: Codable {
     public let tabBarItems: [TabBarItem]
-    public let content: Content
-    public let details: [Detail]
+    public let content: ExampleContent
+    public let details: [ExampleDetail]
 }
