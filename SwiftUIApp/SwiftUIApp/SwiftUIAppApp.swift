@@ -50,7 +50,7 @@ struct SwiftUIAppApp: App {
     @ViewBuilder
     func viewForTab(_ tabIndex: Int, appData: AppData) -> some View {
         switch tabIndex {
-        case 0: SomeStorageSettingView()
+        case 0: DDPView(viewModel: AnyViewStructure(ExampleDDPViewModel())) //SomeStorageSettingView()
         case 1: AppNavigationBar(rootView: ExampleContentView(
             model: appData.content, details: appData.details))
         default: AppText("unknown")

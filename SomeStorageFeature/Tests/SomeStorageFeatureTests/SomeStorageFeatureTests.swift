@@ -1,6 +1,11 @@
 import Testing
 @testable import SomeStorageFeature
 
-@Test func example() async throws {
-    // Write your test here and use APIs like `#expect(...)` to check expected conditions.
+struct SomeStorageTests {
+    @MainActor
+    @Test func saveLocationSuccess() async throws {
+        let view = SomeStorageInfoView()
+        view.didTapChangeSpecialValue()
+        #expect(view.showModal == true)
+    }
 }

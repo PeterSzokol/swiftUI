@@ -18,6 +18,8 @@ struct ExampleContentView: View {
     let model: ExampleContent
     let details: [ExampleDetail]
     
+    @State private var showModal: Bool = false
+    
     var body: some View {
         VStack {
             AppButton(
@@ -25,17 +27,17 @@ struct ExampleContentView: View {
                 action: {
                     pathManager.navigateTo(view: ExampleDetailView(model: details[0]))
                 })
-            AppButton(
-                model.buttons[1].text,
-                modalViewAction: ("EditableLocationView", { showModal in AppNavigationBar(
-                    rootView: EditableLocationView(
-                        callback: { showModal.wrappedValue = false }
-                    )) }))
+            AppButton(model.buttons[1].text) { showModal = true }
         }
         .padding()
         .onAppear() {
             infrastructure.analytics.logScreenView(screenName: "ExampleContentView", parameters: [:])
-        }
+        }.modalFlow(isPresented: $showModal, analytics: infrastructure.analytics, modalName: "EditableLocationView", modalView: { showModal in
+            AppNavigationBar(
+                rootView: EditableLocationView(
+                    callback: { showModal.wrappedValue = false }
+                ))
+        })
     }
 }
 

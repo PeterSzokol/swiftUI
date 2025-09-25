@@ -11,25 +11,19 @@ import Core
 public struct AppButton: View {
     @EnvironmentObject var infrastructure: Infrastructure
     let title: String
-    let action: (() -> Void)?
-    let modalViewAction: (modalName: String, modalView: (Binding<Bool>) -> any View)?
+    let action: (() -> Void)
     
     @State private var showModal = false
-    internal var didAppear: ((Self) -> Void)? // 1.
     
-    public init(_ title: String, action: (() -> Void)? = nil, modalViewAction: (modalName: String, modalView: (Binding<Bool>) -> any View)? = nil) {
+    public init(_ title: String, action: @escaping (() -> Void)) {
         self.title = title
         self.action = action
-        self.modalViewAction = modalViewAction
     }
     
     public var body: some View {
         Button(action: {
             infrastructure.analytics.logEvent(name: "ButtonTap", parameters: ["cta":title])
-            action?()
-            if modalViewAction != nil {
-                showModal = true
-            }
+            action()
         }) {
             Text(title)
                 .font(.headline)
@@ -44,18 +38,6 @@ public struct AppButton: View {
         }
         .accessibilityLabel(title)
         .padding(5)
-        .sheet(isPresented: $showModal) {
-            if let modalView = modalViewAction?.modalView {
-                AnyView(modalView($showModal))
-            }
-        }
-        .onChange(of: showModal) {
-            if showModal == false, let modalName = modalViewAction?.modalName {
-                infrastructure.analytics.logEvent(name: "DismissedModal", parameters: ["screen":modalName])
-            }
-        }.onAppear() {
-            self.didAppear?(self)
-        }
     }
 }
 
@@ -64,11 +46,6 @@ public struct AppButton: View {
         AppButton("normal") {
             print("hey")
         }
-        AppButton("modal", modalViewAction: ("modalName", { showModal in
-            AppButton("hey") {
-                showModal.wrappedValue = false
-            }
-        }))
     }.environmentObject(
         Infrastructure(
             networking: MockNetworking(),
